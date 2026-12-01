@@ -1,4 +1,4 @@
-# Orion Drift Casting: OBS Overlay Kit
+# Orion Drift Broadcast Kit
 
 Everything you need is in this one message. Read Part 1, then make the files in Part 2.
 
@@ -30,7 +30,7 @@ Everything is driven by one file, `config.js`. Type in your teams, stats and sta
 ## Step 1: Install OBS and make the folder
 
 1. Install **OBS Studio** (free): https://obsproject.com/download
-2. Make a folder called `odc-overlays` on your computer.
+2. Make a folder called `orion-drift-broadcast-kit` on your computer.
 3. Make one file for each file listed in **Part 2** below. Copy the text from each box, paste it into a file with the exact same name, and save it in that folder.
    - File names must match exactly, for example `vs-intro.html`.
    - Keep all the files together in the same folder.
@@ -114,7 +114,7 @@ To make a scene: under **Scenes**, click **+**, type the name, click **OK**.
 ## Checklist
 
 - [ ] OBS installed, canvas 1920 × 1080
-- [ ] `odc-overlays` folder made with all files
+- [ ] `orion-drift-broadcast-kit` folder made with all files
 - [ ] `config.js` filled in
 - [ ] Scenes made: Starting Soon, VS Intro, Bracket, Standings, Play of the Game, Team Stats, BRB, Ending
 - [ ] Test stream or recording checked
@@ -123,7 +123,7 @@ To make a scene: under **Scenes**, click **+**, type the name, click **OK**.
 
 # Part 2: The overlay files
 
-Make each file below. Copy the text in each box, paste it into a file with the same name, and save it in your `odc-overlays` folder.
+Make each file below. Copy the text in each box, paste it into a file with the same name, and save it in your `orion-drift-broadcast-kit` folder.
 
 ## File: `config.js`
 
