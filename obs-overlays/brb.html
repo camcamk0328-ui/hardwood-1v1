@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be Right Back</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #fff; overflow: hidden; }
+  body { font-family: Verdana, Arial, sans-serif; display: flex; align-items: center;
+         justify-content: center; text-align: center; }
+  #text { font-size: 72px; font-weight: bold; letter-spacing: 2px; }
+  #dots span { color: #ffcc00; animation: blink 1.2s infinite; }
+  #dots span:nth-child(2) { animation-delay: .2s; }
+  #dots span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+</style>
+</head>
+<body>
+  <div>
+    <div id="text"></div>
+    <div id="dots" style="font-size:72px"><span>.</span><span>.</span><span>.</span></div>
+  </div>
+
+<script src="config.js"></script>
+<script>
+  document.getElementById("text").textContent =
+    (window.OVERLAY_CONFIG && window.OVERLAY_CONFIG.brbText) || "BE RIGHT BACK";
+</script>
+</body>
+</html>

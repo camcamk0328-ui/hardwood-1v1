@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoreboard</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { font-family: Verdana, Arial, sans-serif; }
+  #board {
+    position: absolute; left: 40px; bottom: 40px;
+    display: flex; align-items: stretch;
+    background: #1d1d1d; color: #fff;
+    border: 3px solid #ffcc00; font-weight: bold;
+  }
+  .team { display: flex; align-items: center; gap: 12px; padding: 8px 16px; min-width: 200px; }
+  .team.away { flex-direction: row-reverse; text-align: right; }
+  .name { font-size: 24px; letter-spacing: 1px; text-transform: uppercase; }
+  .score {
+    font-size: 44px; line-height: 60px; min-width: 64px; text-align: center;
+    background: #000; color: #ffcc00; padding: 0 12px;
+  }
+  #clock {
+    display: flex; align-items: center; justify-content: center;
+    min-width: 130px; padding: 0 16px;
+    background: #ffcc00; color: #111; font-size: 34px;
+  }
+  #clock.paused { background: #888; }
+  #help {
+    position: absolute; left: 40px; top: 40px; color: #fff; font-size: 14px;
+    background: rgba(0,0,0,.6); padding: 8px 10px; display: none; line-height: 1.5;
+  }
+  #help.show { display: block; }
+</style>
+</head>
+<body>
+
+<div id="board">
+  <div class="team home">
+    <div class="name" id="homeName">HOME</div>
+    <div class="score" id="homeScore">0</div>
+  </div>
+  <div class="team away">
+    <div class="name" id="awayName">AWAY</div>
+    <div class="score" id="awayScore">0</div>
+  </div>
+  <div id="clock" class="paused">0:00</div>
+</div>
+
+<div id="help">
+  Q / A = home +1 / -1 &nbsp; E / D = away +1 / -1<br>
+  SPACE = start / pause clock &nbsp; R = reset clock<br>
+  H = show / hide this help
+</div>
+
+<script src="config.js"></script>
+<script>
+  const cfg = window.OVERLAY_CONFIG || {};
+  const $ = (id) => document.getElementById(id);
+
+  $("homeName").textContent = cfg.homeTeam || "HOME";
+  $("awayName").textContent = cfg.awayTeam || "AWAY";
+
+  let homeScore = 0, awayScore = 0;
+  let seconds = 0, timer = null;
+
+  function drawScore() {
+    $("homeScore").textContent = homeScore;
+    $("awayScore").textContent = awayScore;
+  }
+
+  function drawClock() {
+    const m = Math.floor(seconds / 60);
+    const s = String(seconds % 60).padStart(2, "0");
+    $("clock").textContent = m + ":" + s;
+  }
+
+  function toggleClock() {
+    const clock = $("clock");
+    if (timer) {
+      clearInterval(timer); timer = null;
+      clock.classList.add("paused");
+    } else {
+      timer = setInterval(() => { seconds++; drawClock(); }, 1000);
+      clock.classList.remove("paused");
+    }
+  }
+
+  function resetClock() {
+    if (timer) { clearInterval(timer); timer = null; }
+    seconds = 0;
+    $("clock").classList.add("paused");
+    drawClock();
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    if (k === "q") homeScore++;
+    else if (k === "a") homeScore = Math.max(0, homeScore - 1);
+    else if (k === "e") awayScore++;
+    else if (k === "d") awayScore = Math.max(0, awayScore - 1);
+    else if (e.code === "Space") { e.preventDefault(); toggleClock(); }
+    else if (k === "r") resetClock();
+    else if (k === "h") $("help").classList.toggle("show");
+    drawScore();
+  });
+
+  drawScore();
+  drawClock();
+</script>
+</body>
+</html>

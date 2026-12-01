@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lower Third</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { font-family: Verdana, Arial, sans-serif; }
+  #bar {
+    position: absolute; left: 40px; bottom: 200px;
+    background: #fff; color: #111; border-left: 12px solid #ffcc00;
+    padding: 10px 22px 12px 18px;
+    transform: translateX(-120%); transition: transform .4s ease;
+  }
+  #bar.show { transform: translateX(0); }
+  #name { font-size: 34px; font-weight: bold; text-transform: uppercase; }
+  #line { font-size: 18px; margin-top: 4px; color: #333; }
+  #tip {
+    position: absolute; left: 40px; top: 40px; color: #fff; font-size: 14px;
+    background: rgba(0,0,0,.6); padding: 6px 8px; display: none;
+  }
+  #tip.show { display: block; }
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <div id="name"></div>
+  <div id="line"></div>
+</div>
+
+<div id="tip">T = show / hide lower third &nbsp; H = help</div>
+
+<script src="config.js"></script>
+<script>
+  const cfg = window.OVERLAY_CONFIG || {};
+  document.getElementById("name").textContent = cfg.lowerThirdName || "";
+  document.getElementById("line").textContent = cfg.lowerThirdLine || "";
+
+  document.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    if (k === "t") document.getElementById("bar").classList.toggle("show");
+    if (k === "h") document.getElementById("tip").classList.toggle("show");
+  });
+</script>
+</body>
+</html>

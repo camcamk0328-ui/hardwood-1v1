@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webcam Frame</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { font-family: Verdana, Arial, sans-serif; }
+  /* The middle is see-through, so your webcam shows through this frame. */
+  #frame {
+    position: absolute; right: 40px; top: 40px;
+    width: 384px; height: 216px;   /* same size as the webcam source in OBS */
+    box-sizing: border-box;
+    border: 4px solid #ffcc00;
+  }
+  #tag {
+    position: absolute; left: -4px; bottom: -4px;
+    background: #1d1d1d; color: #ffcc00;
+    font-size: 16px; font-weight: bold; padding: 4px 10px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="tag"></div>
+</div>
+<script src="config.js"></script>
+<script>
+  document.getElementById("tag").textContent =
+    (window.OVERLAY_CONFIG && window.OVERLAY_CONFIG.streamerName) || "";
+</script>
+</body>
+</html>

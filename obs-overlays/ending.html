@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ending Screen</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #fff; overflow: hidden; }
+  body { font-family: Verdana, Arial, sans-serif; display: flex; align-items: center;
+         justify-content: center; text-align: center; }
+  #text { font-size: 64px; font-weight: bold; letter-spacing: 2px; }
+  #socials { font-size: 30px; color: #ffcc00; margin-top: 24px; }
+</style>
+</head>
+<body>
+  <div>
+    <div id="text"></div>
+    <div id="socials"></div>
+  </div>
+
+<script src="config.js"></script>
+<script>
+  const cfg = window.OVERLAY_CONFIG || {};
+  document.getElementById("text").textContent = cfg.endText || "THANKS FOR WATCHING";
+  document.getElementById("socials").textContent = cfg.socials || "";
+</script>
+</body>
+</html>
