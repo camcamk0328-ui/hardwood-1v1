@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bracket</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1a1a1a; color: #fff; overflow: hidden; }
+  body { font-family: Arial, Helvetica, sans-serif; }
+  h1 { text-align: center; font-size: 52px; margin: 40px 0 30px; letter-spacing: 2px; }
+  #rounds { display: flex; justify-content: center; align-items: center; gap: 80px; }
+  .round { display: flex; flex-direction: column; justify-content: space-around; gap: 30px; }
+  .match { background: #000; border: 2px solid #444; width: 300px; }
+  .team { padding: 12px 16px; font-size: 24px; border-bottom: 1px solid #333; }
+  .team:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<h1 id="title">BRACKET</h1>
+<div id="rounds"></div>
+<script src="config.js"></script>
+<script>
+  const c = window.ODC_CONFIG;
+  const wrap = document.getElementById("rounds");
+  c.bracket.forEach((matches) => {
+    const col = document.createElement("div");
+    col.className = "round";
+    matches.forEach(([a, b]) => {
+      const m = document.createElement("div");
+      m.className = "match";
+      m.innerHTML = '<div class="team">' + a + '</div><div class="team">' + b + '</div>';
+      col.appendChild(m);
+    });
+    wrap.appendChild(col);
+  });
+</script>
+</body>
+</html>

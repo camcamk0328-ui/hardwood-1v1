@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ending</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1a1a1a; color: #fff; overflow: hidden; }
+  body { font-family: Arial, Helvetica, sans-serif; display: flex; align-items: center; justify-content: center; text-align: center; }
+  #text { font-size: 64px; font-weight: bold; letter-spacing: 3px; }
+  #socials { font-size: 30px; color: #bbb; margin-top: 24px; }
+</style>
+</head>
+<body>
+  <div>
+    <div id="text"></div>
+    <div id="socials"></div>
+  </div>
+<script src="config.js"></script>
+<script>
+  const c = window.ODC_CONFIG;
+  document.getElementById("text").textContent = c.endText;
+  document.getElementById("socials").textContent = c.socials;
+</script>
+</body>
+</html>

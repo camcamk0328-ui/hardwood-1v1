@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Stats</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1a1a1a; color: #fff; overflow: hidden; }
+  body { font-family: Arial, Helvetica, sans-serif; display: flex; align-items: center; justify-content: center; }
+  #box { width: 1000px; }
+  #head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .tn { font-size: 40px; font-weight: bold; width: 340px; }
+  .tn.right { text-align: right; }
+  #vs { font-size: 26px; color: #888; letter-spacing: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 28px; }
+  td { padding: 12px 10px; border-bottom: 1px solid #333; }
+  td.v { text-align: center; width: 180px; }
+  td.l { text-align: center; color: #bbb; font-size: 22px; }
+</style>
+</head>
+<body>
+<div id="box">
+  <div id="head">
+    <div class="tn" id="nA"></div>
+    <div id="vs">TEAM STATS</div>
+    <div class="tn right" id="nB"></div>
+  </div>
+  <table id="t"></table>
+</div>
+<script src="config.js"></script>
+<script>
+  const c = window.ODC_CONFIG;
+  document.getElementById("nA").textContent = c.teamA.name;
+  document.getElementById("nB").textContent = c.teamB.name;
+  const t = document.getElementById("t");
+  c.stats.forEach(([label, a, b]) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = '<td class="v">' + a + '</td><td class="l">' + label + '</td><td class="v">' + b + '</td>';
+    t.appendChild(tr);
+  });
+</script>
+</body>
+</html>
